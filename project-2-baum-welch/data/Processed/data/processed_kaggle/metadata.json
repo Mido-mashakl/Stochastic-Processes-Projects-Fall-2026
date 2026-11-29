@@ -1,0 +1,33 @@
+{
+  "source": "Kaggle camnugent/sandp500 (all_stocks_5yr.csv)",
+  "period": [
+    "2013-02-11",
+    "2018-02-07"
+  ],
+  "observation": "daily log return of close",
+  "symbols": [
+    "Big Down",
+    "Down",
+    "Flat",
+    "Up",
+    "Big Up"
+  ],
+  "bin_edges": [
+    -0.016280135304897757,
+    -0.0035778213478840247,
+    0.0048720227449655035,
+    0.016987014704960147
+  ],
+  "n_stocks_used": 470,
+  "n_stocks_dropped_incomplete": 35,
+  "train_shape": [
+    470,
+    1006
+  ],
+  "test_shape": [
+    470,
+    252
+  ],
+  "market_len": 1258,
+  "suggested_N": 2
+}
