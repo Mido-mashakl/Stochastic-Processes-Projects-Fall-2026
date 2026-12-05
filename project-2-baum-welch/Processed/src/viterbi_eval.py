@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 
 SRC = Path(__file__).resolve().parent
 PROCESSED = SRC.parent
-RESULTS = SRC.parents[2] / "results"
+RESULTS = SRC.parents[1] / "results"
 RESULTS.mkdir(exist_ok=True)
 
 

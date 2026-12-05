@@ -30,8 +30,9 @@ P, E, pi, history = BW.baum_welch(
 # 5. Validate Final Parameters
 H.check_params(P, E, pi)
 
+from pathlib import Path
 np.savez(
-    "trained_model.npz",
+    Path(__file__).resolve().parent / "trained_model.npz",
     P=P,
     E=E,
     pi=pi

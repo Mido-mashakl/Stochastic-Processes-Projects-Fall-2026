@@ -7,7 +7,8 @@ test_sequences = H.load_sequences("test")
 train_sequences = H.load_sequences("train")
 
 # 2. Load Trained Parameters
-model = np.load("trained_model.npz")
+from pathlib import Path
+model = np.load(Path(__file__).resolve().parent / "trained_model.npz")
 
 P = model["P"]
 E = model["E"]

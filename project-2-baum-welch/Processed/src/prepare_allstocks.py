@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT.parent / "Raw" / "all_stocks_5yr.csv"
-OUT = ROOT / "processed_kaggle"
+OUT = ROOT / "data" / "processed_kaggle"
 SYMBOLS = ["Big Down", "Down", "Flat", "Up", "Big Up"]
 QUANTILES = [0.10, 0.35, 0.65, 0.90]
 TEST_DAYS = 252  # last ~1 trading year held out for R8
