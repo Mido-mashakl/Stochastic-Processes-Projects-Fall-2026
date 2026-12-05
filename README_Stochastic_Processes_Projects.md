@@ -5,7 +5,7 @@ Two separate course projects for **Stochastic Processes**:
 1. **Project 1 — Application of a Markov Model or a Hidden Markov Model**
 2. **Project 2 — Learning HMM Parameters with the Baum–Welch Algorithm**
 
-> **Course deadline:** Saturday, 5 December 2026  
+> **Course deadline:** Saturday, 5 December 2026
 > **Implementation:** Python  
 > **Team distribution:** 8 contributors — 4 for Project 1 and 4 for Project 2.
 
