@@ -152,18 +152,28 @@ def baum_welch(
 
         history.append(current_ll)
 
+        
         improvement = current_ll - previous_ll
 
         print(
             f"Iteration {iteration + 1}: "
-            f"Log-Likelihood = {current_ll:.6f}"
+            f"Log-Likelihood = {current_ll:.6f}, "
+            f"Improvement = {improvement:.8f}"
         )
 
-        # Check Convergence
+        # Check for a significant decrease
+        if improvement < -1e-7:
+            raise RuntimeError(
+                "Log-Likelihood decreased significantly. "
+                "Check the Baum-Welch implementation."
+            )
+
+        # Check convergence
         if abs(improvement) < tol:
             print("Converged!")
             break
 
         previous_ll = current_ll
+
 
     return P, E, pi, history

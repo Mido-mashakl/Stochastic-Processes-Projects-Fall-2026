@@ -59,7 +59,7 @@ def main():
                 bin_edges=[float(e) for e in edges], n_stocks_used=int(full.shape[1]),
                 n_stocks_dropped_incomplete=int(dropped),
                 train_shape=list(train_obs.shape), test_shape=list(test_obs.shape),
-                market_len=int(len(mkt_obs)), suggested_N=2)
+                market_len=int(len(mkt_obs)), suggested_N=3)
     (OUT / "metadata.json").write_text(json.dumps(meta, indent=2))
 
     print("stocks used/dropped:", full.shape[1], dropped)

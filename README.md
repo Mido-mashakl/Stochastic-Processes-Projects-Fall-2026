@@ -1,12 +1,26 @@
 # Stochastic Processes Projects — Fall 2026
 
-Two separate course projects for **Stochastic Processes** (Alexandria University, FCDS):
+This repository contains two independent projects applying Markov Models to real-world sequential data.
 
-1. **Project 1 — Markov Chain application:** Seattle daily weather modelled as a 3-state Markov chain (Sunny / Cloudy / Rainy).
-2. **Project 2 — Learning HMM parameters with Baum–Welch:** hidden market regimes learned from S&P 500 daily returns (470 stocks, 5 return symbols, 3 hidden states).
+## Projects Overview
 
-Each project has its own code, data and report (`Report_Stochastic_Part_1.pdf`, `Report_Stochastic_Part_2.pdf`).
-Every number and figure in the reports can be regenerated from the code below.
+### Project 1 — Markov Chain Application: Seattle Weather Analysis
+
+A three-state Markov Chain model used to analyze daily weather patterns in Seattle.
+
+- States: Sunny, Cloudy, Rainy.
+- Dataset: Historical daily weather observations.
+- Main topics: Transition probabilities, state-transition diagrams, n-step transition matrices, steady-state distribution, and absorption analysis.
+
+### Project 2 — Learning HMM Parameters with the Baum–Welch Algorithm
+
+A Hidden Markov Model trained on historical S&P 500 stock data to discover hidden market regimes from observations without using hidden-state labels.
+
+- Dataset: S&P 500 historical stock data.
+- 470 stock sequences.
+- 5 discrete observation symbols.
+- 3 hidden states.
+- Main topics: Forward-Backward algorithms, Gamma, Xi, Baum–Welch parameter estimation, convergence analysis, initialization comparison, and Viterbi decoding.
 
 ---
 
@@ -14,39 +28,49 @@ Every number and figure in the reports can be regenerated from the code below.
 
 ```text
 Stochastic-Processes-Projects-Fall-2026/
+│
 ├── README.md
 ├── requirements.txt
-├── Stochastic_Processes_Projects_Fall_2026.pdf      # course handout
+├── Stochastic_Processes_Projects_Fall_2026.pdf
 │
 ├── project-1-markov-application/
 │   ├── Report_Stochastic_Part_1.pdf
 │   └── Project/
-│       ├── weather.csv                    # raw data (Seattle + other location)
-│       ├── Mapping.ipynb                  # weather.csv -> mapped.csv (3 states)
-│       ├── mapped.csv                     # Seattle, 1,461 days, one state per day
-│       └── Markov_Chain_Analysis.ipynb    # R1–R5: P, diagram, Pⁿ, steady state, absorption
+│       ├── weather.csv
+│       ├── Mapping.ipynb
+│       ├── mapped.csv
+│       └── Markov_Chain_Analysis.ipynb
 │
 └── project-2-baum-welch/
+    │
     ├── Report_Stochastic_Part_2.pdf
-    ├── REPORT_UPDATES.md                  # numbers that changed after running every model to convergence
+    │
     ├── Raw/
-    │   ├── all_stocks_5yr.csv             # Kaggle "S&P 500 stock data" (camnugent)
-    │   └── getSandP.py, merge.sh          # original collection scripts (IEX API, no longer online - provenance only)
+    │   ├── all_stocks_5yr.csv
+    │   ├── getSandP.py
+    │   └── merge.sh
+    │
     ├── Processed/
-    │   ├── data/processed_kaggle/         # train/test/market sequences + metadata.json
+    │   ├── data/
+    │   │   └── processed_kaggle/
+    │   │       ├── train_sequences.npy
+    │   │       ├── test_sequences.npy
+    │   │       ├── market_sequences.npy
+    │   │       └── metadata.json
+    │   │
     │   └── Project2_Code/
-    │       ├── prepare_allstocks.py       # R1  raw CSV -> symbol sequences
-    │       ├── hmm_core.py                # R3/R4 init, scaled forward/backward, log-likelihood
-    │       ├── baum_welch.py              # R4  gamma, xi, re-estimation, EM loop
-    │       ├── run_part2.py               # R3/R4 demo: lecture example + initial log-likelihoods
-    │       ├── train_real_data.py         # R5/R6 trains the final model -> trained_model.npz
-    │       ├── trained_model.npz          # final model (team_seed42), committed so nothing must be retrained
-    │       ├── evaluate_model.py          # train vs test log-likelihood
-    │       ├── convergence_inits.py       # R5/R7 three initializations + convergence plot
-    │       ├── viterbi_eval.py            # R6/R8 interpretation, Viterbi, held-out likelihood
-    │       ├── compare_hmmlearn.py        # R4  cross-check against hmmlearn (comparison only)
-    │       ├── test_hmm_core.py           # tests for hmm_core.py
-    │       └── test_baum_welch.py         # tests for baum_welch.py
+    │       ├── prepare_allstocks.py
+    │       ├── hmm_core.py
+    │       ├── baum_welch.py
+    │       ├── run_part2.py
+    │       ├── train_real_data.py
+    │       ├── trained_model.npz
+    │       ├── evaluate_model.py
+    │       ├── convergence_inits.py
+    │       ├── viterbi_eval.py
+    │       ├── test_hmm_core.py
+    │       └── test_baum_welch.py
+    │
     └── results/
         ├── convergence_plot.png
         ├── init_comparison.json
@@ -55,108 +79,459 @@ Stochastic-Processes-Projects-Fall-2026/
 
 ---
 
-## Setup
+## Requirements and Setup
 
-Python 3.10+ is recommended.
+**Python 3.10+** is recommended.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Mido-mashakl/Stochastic-Processes-Projects-Fall-2026.git
+
 cd Stochastic-Processes-Projects-Fall-2026
+```
+
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
 ---
 
-## Running Project 1
+# Project 1 — Markov Chain Application
+
+## Seattle Weather Analysis
+
+### Dataset
+
+The project uses historical daily weather data containing weather observations for Seattle and another location.
+
+The original dataset is stored in:
+
+`project-1-markov-application/Project/weather.csv`
+
+### Implementation
+
+The project consists of two Jupyter notebooks:
+
+**1. Mapping.ipynb**
+
+- Loads and preprocesses the original weather dataset.
+- Maps daily weather observations into three discrete states.
+- Generates `mapped.csv` containing 1,461 daily Seattle observations.
+
+**2. Markov_Chain_Analysis.ipynb**
+
+Performs the Markov Chain analysis, including:
+
+- Defining the state space.
+- Constructing the transition probability matrix (P).
+- Visualizing the state-transition diagram.
+- Computing n-step transition probabilities for n = 2, n = 3, and a large n.
+- Calculating and interpreting the steady-state distribution.
+- Performing absorption analysis using N, B, and t.
+
+### Running Project 1
+
+Navigate to the project folder:
 
 ```bash
 cd project-1-markov-application/Project
-jupyter nbconvert --to notebook --execute --inplace Mapping.ipynb               # optional: rebuilds mapped.csv
+```
+
+Optionally, regenerate the mapped dataset:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace Mapping.ipynb
+```
+
+Execute the Markov Chain analysis:
+
+```bash
 jupyter nbconvert --to notebook --execute --inplace Markov_Chain_Analysis.ipynb
 ```
 
-Or open both notebooks in Jupyter / VS Code and *Run All*. `mapped.csv` is already committed, so `Mapping.ipynb` is only needed to rebuild it.
+Alternatively, open the notebooks in Jupyter Notebook or VS Code and select **Run All**.
+
+The generated `mapped.csv` is already included in the repository, so rebuilding it is optional.
+
+---
+
+# Project 2 — Learning HMM Parameters with Baum–Welch
+
+## 1. Dataset and Preprocessing (R1)
+
+The project uses the public Kaggle dataset:
+
+**S&P 500 Stock Data (All Stocks 5 Years)** by `camnugent`.
+
+The original CSV file is stored in:
+
+`project-2-baum-welch/Raw/all_stocks_5yr.csv`
+
+### Preprocessing Pipeline
+
+The preprocessing pipeline includes:
+
+1. Loading and cleaning historical stock data.
+2. Extracting closing prices for each stock.
+3. Calculating daily log returns:
+
+\[
+r*t=\ln\left(\frac{Close_t}{Close*{t-1}}\right)
+\]
+
+4. Discretizing continuous log returns into five quantile-based observation symbols.
+5. Splitting the sequences into training and testing datasets.
+
+### Observation Symbols
+
+| Symbol | Meaning  |
+| ------ | -------- |
+| 0      | Big Down |
+| 1      | Down     |
+| 2      | Flat     |
+| 3      | Up       |
+| 4      | Big Up   |
+
+### Dataset Dimensions
+
+| Dataset             | Shape      |
+| ------------------- | ---------- |
+| Training            | 470 × 1006 |
+| Testing             | 470 × 252  |
+| Observation symbols | 5          |
+
+A total of 470 stock sequences were retained, while 35 stocks were excluded during preprocessing.
+
+The hidden states are not provided as training labels. The model learns them entirely from the observation sequences.
+
+To regenerate the processed data:
+
+```bash
+python prepare_allstocks.py
+```
+
+## 2. Model Design (R2)
+
+We implemented a discrete Hidden Markov Model with:
+
+| Parameter                          | Value |
+| ---------------------------------- | ----: |
+| Hidden states (N)                  |     3 |
+| Observation symbols (M)            |     5 |
+| Training sequences                 |   470 |
+| Training observations per sequence |  1006 |
+
+The three hidden states are expected to represent different market regimes:
+
+- **Neutral:** Relatively stable market behavior.
+- **Bearish:** Negative market movements.
+- **Bullish:** Positive market movements.
+
+These interpretations are determined after training by examining the learned emission probabilities.
+
+## 3. Initialization (R3)
+
+The HMM is defined using three parameters:
+
+- **P:** Transition probability matrix (N × N).
+- **E:** Emission probability matrix (N × M).
+- **π:** Initial state probability vector (N).
+
+The main model uses a reproducible initialization with random seed 42.
+
+All initialized probability distributions are normalized:
+
+- Every row of P sums to 1.
+- Every row of E sums to 1.
+- The elements of π sum to 1.
+
+The initial parameter values are generated using `hmm_core.py` and are stored in `init_comparison.json` for the initialization experiments.
+
+## 4. Baum–Welch Implementation (R4)
+
+The Baum–Welch algorithm was implemented from scratch using Python and NumPy.
+
+The implementation is divided into the following components:
+
+| Component     | Description                                                                |
+| ------------- | -------------------------------------------------------------------------- |
+| Forward       | Computes forward probabilities using scaling.                              |
+| Backward      | Computes backward probabilities using scaling.                             |
+| Gamma         | Estimates the probability of being in each hidden state at each time step. |
+| Xi            | Estimates transition probabilities between consecutive hidden states.      |
+| Re-estimation | Updates P, E, and π using Gamma and Xi.                                    |
+| Baum–Welch    | Repeats the E-step and M-step until convergence.                           |
+
+### Implementation Files
+
+- `hmm_core.py`: Initialization, scaled Forward and Backward algorithms, and likelihood calculations.
+- `baum_welch.py`: Gamma, Xi, parameter re-estimation, and the Baum–Welch training loop.
+
+### Validation Against hmmlearn
+
+The implementation was validated against the `hmmlearn` library using the same synthetic dataset and model configuration.
+
+| Configuration             | Value |
+| ------------------------- | ----: |
+| Sequences                 |    50 |
+| Observations per sequence |   300 |
+| Hidden states             |     3 |
+| Observation symbols       |     5 |
+| EM iterations             |    10 |
+
+Comparison results:
+
+| Parameter | Maximum Absolute Difference |
+| --------- | --------------------------: |
+| P         |                7.88 × 10⁻¹⁵ |
+| E         |                3.39 × 10⁻¹⁵ |
+| π         |                3.66 × 10⁻¹⁵ |
+
+Both implementations produced the same log-likelihood:
+
+```text
+Our implementation: -22795.251497
+hmmlearn:            -22795.251497
+
+Result: MATCH
+```
+
+The differences are within floating-point numerical precision.
+
+The `hmmlearn` library was used only for validation, not for training the final model.
+
+## 5. Convergence Analysis (R5)
+
+The algorithm iteratively updates the HMM parameters until the improvement in total training log-likelihood becomes sufficiently small.
+
+### Stopping Criterion
+
+The stopping rule is:
+
+\[
+|LL*t-LL*{t-1}| < 10^{-8}\times D
+\]
+
+Where D is the total number of training observations.
+
+\[
+D=470\times1006=472820
+\]
+
+Therefore:
+
+\[
+tol=0.0047282
+\]
+
+A maximum of 5,000 iterations was allowed.
+
+### Convergence Results
+
+| Initialization | Iterations | Training LL / Observation | Testing LL / Observation | Status    |
+| -------------- | ---------: | ------------------------: | -----------------------: | --------- |
+| Team Seed 42   |       1376 |                 -1.482997 |                -1.422655 | Converged |
+| Near Uniform   |        602 |                 -1.480276 |                -1.416054 | Converged |
+| Random Seed 1  |       2845 |                 -1.483231 |                -1.423096 | Converged |
+
+All three experiments reached the convergence tolerance before the maximum iteration limit.
+
+### Convergence Visualization
+
+The log-likelihood was recorded at every iteration and plotted to demonstrate the learning process.
+
+![Baum-Welch Convergence Plot](results/convergence_plot.png)
+
+**Figure 1.** Average log-likelihood per observation versus iteration for the three initialization strategies.
+
+## 6. Final Model and Hidden State Interpretation (R6)
+
+The final model was obtained using the Team Seed 42 initialization.
+
+The trained parameters are stored in:
+
+`trained_model.npz`
+
+### Final Parameters
+
+**Transition Matrix (P):**
+
+\[
+P=
+\begin{bmatrix}
+0.9824 & 0.0176 & 0.0000\\
+0.0000 & 0.5553 & 0.4447\\
+0.0717 & 0.5453 & 0.3830
+\end{bmatrix}
+\]
+
+**Emission Matrix (E):**
+
+\[
+E=
+\begin{bmatrix}
+0.0466 & 0.2648 & 0.3705 & 0.2685 & 0.0495\\
+0.3293 & 0.3862 & 0.2839 & 0.0005 & 0.0000\\
+0.0000 & 0.0000 & 0.0334 & 0.5208 & 0.4458
+\end{bmatrix}
+\]
+
+**Initial State Probabilities (π):**
+
+\[
+\pi=[0.7440,\;0.2254,\;0.0306]
+\]
+
+### Hidden State Interpretation
+
+The learned emission probabilities suggest the following interpretations:
+
+| Hidden State | Most Likely Observations | Interpretation |
+| ------------ | ------------------------ | -------------- |
+| State 0      | Flat, Up                 | Neutral        |
+| State 1      | Down, Big Down           | Bearish        |
+| State 2      | Up, Big Up               | Bullish        |
+
+Additional analysis showed the following steady-state distribution:
+
+\[
+[0.6310,\;0.2145,\;0.1546]
+\]
+
+The expected duration of consecutive days in each state is:
+
+| Hidden State | Expected Duration |
+| ------------ | ----------------: |
+| Neutral      |        56.94 days |
+| Bearish      |         2.25 days |
+| Bullish      |         1.62 days |
+
+These results indicate that the Neutral state has a considerably higher persistence probability than the other states.
+
+## 7. Different Initializations (R7)
+
+To investigate the effect of initial parameters on the Baum–Welch algorithm, three different initialization strategies were tested:
+
+1. **Team Seed 42:** The initialization used for the final team model.
+2. **Near Uniform:** Nearly uniform probability distributions with small random variations.
+3. **Random Seed 1:** Random probability distributions generated using the Dirichlet distribution.
+
+All experiments used the same training dataset, model dimensions, and stopping criterion.
+
+### Performance Comparison
+
+| Initialization | Training LL / Observation | Testing LL / Observation |
+| -------------- | ------------------------: | -----------------------: |
+| Team Seed 42   |                 -1.482997 |                -1.422655 |
+| Near Uniform   |                 -1.480276 |                -1.416054 |
+| Random Seed 1  |                 -1.483231 |                -1.423096 |
+
+The Near Uniform initialization achieved the highest training and testing log-likelihood values among the three experiments.
+
+### Parameter Comparison
+
+After aligning the hidden-state labels to account for label switching, the maximum absolute differences compared with the Team Seed 42 model were:
+
+| Initialization | P Difference | E Difference | π Difference |
+| -------------- | -----------: | -----------: | -----------: |
+| Near Uniform   |       0.6009 |       0.3415 |       0.2553 |
+| Random Seed 1  |       0.0717 |       0.3319 |       0.5239 |
+
+The results show that different initializations can lead to different learned parameter values, even when all runs converge.
+
+This behavior is consistent with Baum–Welch potentially converging to different local maxima of the likelihood function.
+
+### Initialization Comparison Visualization
+
+The convergence plot also illustrates the differences in the learning trajectories of the three initialization strategies.
+
+The complete numerical results, including initial parameters, final parameters, iteration histories, and likelihood values, are stored in:
+
+`results/init_comparison.json`
+
+## 8. Using the Learned Model (R8)
+
+The trained HMM was used to decode hidden-state sequences and evaluate unseen observations.
+
+### Viterbi Decoding
+
+The Viterbi algorithm was applied to test stock #213, which contains 252 trading-day observations.
+
+The results were:
+
+| Metric                                                 |   Value |
+| ------------------------------------------------------ | ------: |
+| Forward log-likelihood, log P(O)                       | -396.18 |
+| Viterbi best-path log probability, log P(O, best path) | -405.83 |
+
+The number of days assigned to each hidden state was:
+
+| Hidden State      | Number of Days |
+| ----------------- | -------------: |
+| State 0 (Neutral) |             77 |
+| State 1 (Bearish) |             97 |
+| State 2 (Bullish) |             78 |
+
+### Viterbi Visualization
+
+![Viterbi Decoding](results/viterbi_stock_213.png)
+
+**Figure 2.** Observed stock movements and their corresponding Viterbi-decoded hidden states.
+
+### Test Dataset Evaluation
+
+The model was also evaluated on all 470 test sequences.
+
+The average log-likelihood per observation was:
+
+\[
+LL\_{test}=-1.422655
+\]
+
+The uniform baseline was:
+
+\[
+LL\_{baseline}=-\ln(5)=-1.6094
+\]
+
+Since the learned model achieved a higher log-likelihood than the uniform baseline, it assigns better probabilities to the unseen observations.
+
+The Forward log-likelihood was also verified against `hmm_core.log_likelihood`.
 
 ---
 
 ## Running Project 2
 
-All scripts are run **from the `Project2_Code` folder** (they import each other and find the data/results folders relative to their own location).
+All commands below must be executed from the `Project2_Code` directory.
+
+Navigate to:
 
 ```bash
 cd project-2-baum-welch/Processed/Project2_Code
 ```
 
-| Step | Command | What it does | Time* |
-|---|---|---|---|
-| 0 (optional) | `python prepare_allstocks.py` | Rebuilds `data/processed_kaggle/` from `Raw/all_stocks_5yr.csv` (output is identical to the committed files) | ~10 s |
-| 1 | `python test_hmm_core.py` | Tests forward/backward, scaling, lecture example | ~10 s |
-| 2 | `python test_baum_welch.py` | Tests gamma, xi, re-estimation, EM monotonicity | < 1 s |
-| 3 | `python run_part2.py` | Lecture example + initial log-likelihoods (R3/R4 tables) | ~5 s |
-| 4 (optional) | `python train_real_data.py` | Trains the final model to convergence and **overwrites `trained_model.npz`** | ~5 min |
-| 5 | `python evaluate_model.py` | Train / test log-likelihood of `trained_model.npz` | ~5 s |
-| 6 | `python viterbi_eval.py` | R6 interpretation + R8 Viterbi on test stock #213 → `results/viterbi_stock_213.png` | ~15 s |
-| 7 | `python convergence_inits.py` | R5/R7: three initializations to convergence → `results/convergence_plot.png`, `results/init_comparison.json` | ~17 min |
-| 8 (optional) | `python compare_hmmlearn.py` | Checks our Baum-Welch equals hmmlearn to machine precision | ~5 s |
+### Execution Steps
 
-\* measured on a single CPU core.
+| Step         | Command                       | Description                                                             | Approx. Time    |
+| ------------ | ----------------------------- | ----------------------------------------------------------------------- | --------------- |
+| 0 (Optional) | `python prepare_allstocks.py` | Rebuilds the processed dataset                                          | 10 sec          |
+| 1            | `python test_hmm_core.py`     | Tests Forward, Backward, scaling, and lecture examples                  | 10 sec          |
+| 2            | `python test_baum_welch.py`   | Tests Gamma, Xi, re-estimation, and EM monotonicity                     | Less than 1 sec |
+| 3            | `python run_part2.py`         | Runs the lecture example and initial likelihood calculations            | 5 sec           |
+| 4 (Optional) | `python train_real_data.py`   | Trains the final model and overwrites `trained_model.npz`               | 5 min           |
+| 5            | `python evaluate_model.py`    | Evaluates training and testing likelihoods                              | 5 sec           |
+| 6            | `python viterbi_eval.py`      | Interprets hidden states and performs Viterbi decoding                  | 15 sec          |
+| 7            | `python convergence_inits.py` | Runs three initialization experiments and generates convergence results | 17 min          |
 
-`trained_model.npz` is committed, so steps 5 and 6 work straight after cloning. Step 4 is only needed to reproduce it (it gives the identical file).
+_Execution times are approximate and depend on hardware._
 
-### Stopping rule (R5)
-
-Baum-Welch stops when the gain in **total** training log-likelihood is below `1e-8 × number of observations`
-(≈ 4.73 × 10⁻³ for 470 × 1006 observations), with a safety cap of 5,000 iterations.
-Every run reaches the tolerance before the cap:
-
-| Initialization | Iterations | Train LL / obs | Test LL / obs | Stop reason |
-|---|---|---|---|---|
-| team_seed42 (final model) | 1376 | −1.482997 | −1.422655 | tolerance reached |
-| near_uniform | 602 | −1.480276 | −1.416054 | tolerance reached |
-| random_seed1 | 2845 | −1.483231 | −1.423096 | tolerance reached |
-
-Uniform baseline: ln(1/5) = −1.6094.
+**Important:** The final trained model is already included in the repository as `trained_model.npz`. Therefore, retraining is optional. Steps 5 and 6 can run directly after cloning and installing dependencies.
 
 ---
 
-## Submission Checklist
+**Alexandria University — Faculty of Computer and Data Science**
 
-### Project 1
-- [x] Problem, states, and Markov-property justification are documented.
-- [x] Transition matrix `P` and state-transition diagram are included.
-- [x] Every row of `P` sums to `1`.
-- [x] n-step results include `n = 2`, `n = 3`, and a large `n`.
-- [x] Steady-state analysis and interpretation are included.
-- [x] Absorption analysis includes `N`, `B`, and `t`.
-
-### Project 2
-- [x] Dataset source, size, and preprocessing are documented.
-- [x] Continuous observations are discretized (5 quantile-based symbols).
-- [x] Number and expected meaning of hidden states are justified.
-- [x] Initial `P`, `E`, and `π` are provided and normalized.
-- [x] Forward, Backward, gamma, xi, and re-estimation are implemented from scratch.
-- [x] Convergence criterion and log-likelihood plot are included; all runs converge.
-- [x] Three initializations are compared.
-- [x] Viterbi decoding and new-sequence likelihood are demonstrated.
-- [x] `hmmlearn` is used only for comparison (`compare_hmmlearn.py`).
-
----
-
-## Team
-
-| # | Name | University ID |
-|---|---|---|
-| 01 | Mohamed Magdy | 2401249149 |
-| 02 | Amir Mohamed | 2401247889 |
-| 03 | Mohamed Mahdy | 2401244101 |
-| 04 | Abdelrahman Mohamed | 2401241678 |
-| 05 | Rowan Hussein | 2401248430 |
-| 06 | Doaa Abdelsattar | 2401248020 |
-| 07 | Ziad Mohamed Sabry | 2401242765 |
-| 08 | Ahmed Mostafa Ahmed | 2401241414 |
-
-## References
-
-- Course handout: *Stochastic Processes — Course Projects, Fall 2026* (`Stochastic_Processes_Projects_Fall_2026.pdf`).
-- L. R. Rabiner (1989), *A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition*, Proc. IEEE 77(2).
-- Dataset: Kaggle, *S&P 500 stock data* (`all_stocks_5yr.csv`), user camnugent.
+**Stochastic Processes | Fall 2026**
