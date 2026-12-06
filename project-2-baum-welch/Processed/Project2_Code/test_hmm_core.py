@@ -1,4 +1,4 @@
-"""Checks for hmm_core.py (Person 2).  Run:  python src/test_hmm_core.py"""
+"""Checks for hmm_core.py (Person 2).  Run (from Project2_Code):  python test_hmm_core.py"""
 import itertools
 from pathlib import Path
 

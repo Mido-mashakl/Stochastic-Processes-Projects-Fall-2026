@@ -3,7 +3,7 @@
 One observation sequence per stock: daily log return of `close`, discretized
 into 5 symbols. No hidden labels exist; only observations are produced.
 
-Run: python src/prepare_allstocks.py
+Run (from Project2_Code):  python prepare_allstocks.py
 """
 import json
 from pathlib import Path

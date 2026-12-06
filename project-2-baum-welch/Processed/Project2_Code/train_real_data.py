@@ -23,9 +23,12 @@ P, E, pi, history = BW.baum_welch(
     P,
     E,
     pi,
-    max_iter=1000,
-    tol=1e-4
+    max_iter=5000,                 # same rule as convergence_inits.py:
+    tol=1e-8 * sequences.size      # stop when gain in total LL < 1e-8 per observation
 )
+
+if len(history) - 1 >= 5000:
+    print("WARNING: stopped at max_iter before reaching the tolerance")
 
 # 5. Validate Final Parameters
 H.check_params(P, E, pi)

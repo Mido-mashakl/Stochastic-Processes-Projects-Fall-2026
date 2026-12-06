@@ -12,7 +12,7 @@ below 1e-8 x (number of observations), or after MAX_ITER iterations.
 
 Outputs (project-2-baum-welch/results):
   convergence_plot.png, init_comparison.json
-Run from the src folder:   python convergence_inits.py
+Run from the Project2_Code folder:   python convergence_inits.py
 """
 import sys, json, time
 from itertools import permutations
@@ -26,7 +26,7 @@ import hmm_core as H
 import baum_welch as BW
 
 N_STATES, N_SYMBOLS = 3, 5
-MAX_ITER = 1000
+MAX_ITER = 5000  # high enough that every run stops on the tolerance (slowest needs ~2850)
 TOL_PER_OBS = 1e-8
 
 SRC = Path(__file__).resolve().parent

@@ -5,7 +5,7 @@ Uses the team's trained model (trained_model.npz):
   * prints P, E, pi, steady state and expected stay time per hidden state
   * Viterbi decoding (written from scratch, log-space) of one test sequence
   * likelihood (scaled forward) of that sequence and of the whole test set
-Run from the src folder:
+Run from the Project2_Code folder:
     python viterbi_eval.py          # picks a test stock that uses all states
     python viterbi_eval.py 17       # or choose the test stock yourself
 Output (project-2-baum-welch/results): viterbi_stock_<idx>.png
